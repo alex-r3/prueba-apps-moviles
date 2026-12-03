@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="prueba_apps_moviles.MainPage"
+             Title="Álbumes (Maestro)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,10" Spacing="12">
+
+            <Label Text="Prueba Apps Móviles - Colta Jesús"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Gestión de Álbumes (Maestro)"
+                   FontSize="18"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id del álbum" Keyboard="Numeric" />
+
+            <Label Text="Título" />
+            <Entry x:Name="TituloEntry" Placeholder="Ingrese el título del álbum" />
+
+            <Label Text="Artista" />
+            <Entry x:Name="ArtistaEntry" Placeholder="Ingrese el artista" />
+
+            <Label Text="Género" />
+            <Entry x:Name="GeneroEntry" Placeholder="Ingrese el género musical" />
+
+            <Label Text="Disquera" />
+            <Entry x:Name="DisqueraEntry" Placeholder="Ingrese la disquera" />
+
+            <Label Text="Año" />
+            <Entry x:Name="AnioEntry" Placeholder="Ingrese el año" Keyboard="Numeric" />
+
+            <Label Text="Color Portada (Hex)" />
+            <Entry x:Name="ColorPortadaEntry" Text="#2B3A67" Placeholder="Ej. #2B3A67" />
+
+            <Button x:Name="cmdCrear" Text="Insertar Álbum" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Leer Álbum" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Álbum" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Álbum" Clicked="cmdBorrar_Clicked" />
+
+            <!-- Botón para ir al Detalle (Canciones de este Álbum) -->
+            <Button x:Name="cmdIrCanciones" 
+                    Text="Ver / Gestionar Canciones de este Álbum" 
+                    BackgroundColor="#1DB954" 
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    Clicked="cmdIrCanciones_Clicked" />
+
+            <!-- Lista visual rápida de Álbumes guardados -->
+            <Label Text="Lista de Álbumes registrados (toca uno para cargarlo):" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <CollectionView x:Name="ListaAlbumesView" SelectionMode="Single" SelectionChanged="ListaAlbumesView_SelectionChanged" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Artista}" TextColor="Gray" FontSize="13"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

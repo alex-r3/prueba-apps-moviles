@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="prueba_apps_moviles.CancionesPage"
+             Title="Canciones (Detalle)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,10" Spacing="12">
+
+            <Label x:Name="AlbumTituloLabel"
+                   Text="Canciones del Álbum"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Id Canción" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id de la canción" Keyboard="Numeric" />
+
+            <Label Text="Número de Pista" />
+            <Entry x:Name="NumeroPistaEntry" Placeholder="Ej. 1" Keyboard="Numeric" />
+
+            <Label Text="Nombre de la Canción" />
+            <Entry x:Name="NombreEntry" Placeholder="Ingrese el nombre" />
+
+            <Label Text="Colaboradores" />
+            <Entry x:Name="ColaboradoresEntry" Placeholder="Ej. feat. Pharrell" />
+
+            <Label Text="Duración" />
+            <Entry x:Name="DuracionEntry" Placeholder="Ej. 3:45" />
+
+            <Label Text="Reproducciones" />
+            <Entry x:Name="ReproduccionesEntry" Placeholder="Ej. 1.2M" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="¿Es Explícita?" VerticalOptions="Center" />
+                <Switch x:Name="EsExplicitaSwitch" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="¿Es Favorita?" VerticalOptions="Center" />
+                <Switch x:Name="EsFavoritaSwitch" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="cmdCrear" Text="Insertar Canción" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Leer Canción" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Canción" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Canción" Clicked="cmdBorrar_Clicked" />
+
+            <Button x:Name="cmdVolver" Text="Volver a la página de Álbumes" Clicked="cmdVolver_Clicked" />
+
+            <!-- Lista de canciones de ESTE álbum -->
+            <Label Text="Canciones de este Álbum (toca una para cargarla):" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <CollectionView x:Name="ListaCancionesView" SelectionMode="Single" SelectionChanged="ListaCancionesView_SelectionChanged" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Duracion}" TextColor="Gray" FontSize="13"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
